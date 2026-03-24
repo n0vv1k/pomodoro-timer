@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #ffffff;
+  background: #111827;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #ffffff;
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.pomodoro-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(31, 41, 55, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.mode-btn {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #374151;
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.mode-btn:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+}
+
+.mode-btn.active {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  min-width: 100px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.control-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.control-btn:active,
+.mode-btn:active {
+  transform: translateY(0);
+}
+
+.settings {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 8px;
+}
+
+.setting-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+.setting-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111827;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+.setting-input:focus {
+  border-color: #2563eb;
+}
+
+.stats {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.stats-text {
+  font-size: 15px;
+  color: #d1d5db;
+}
+
+.stats-text span {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.stats-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #374151;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.stats-btn:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+}
+
+.timer-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.progress-long-break {
+  stroke: #22c55e;
+}
+
+.timer-content {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d1d5db;
+  margin-bottom: 8px;
+}
+
+.timer {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-ring-progress {
+  fill: none;
+  transition: stroke-dashoffset 0.8s linear, stroke 0.3s ease;
+}
+
+.progress-work {
+  stroke: #ef4444;
+}
+
+.progress-break {
+  stroke: #3b82f6;
+}
+
+@media (max-width: 480px) {
+  .pomodoro-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .timer-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+
+  .progress-ring {
+    width: 180px;
+    height: 180px;
+  }
+
+  .timer {
+    font-size: 38px;
+  }
+
+  .timer-label {
+    font-size: 13px;
+  }
+
+  .modes,
+  .controls {
+    gap: 10px;
+  }
+
+  .mode-btn,
+  .control-btn {
+    width: 100%;
+  }
+
+  .settings {
+    grid-template-columns: 1fr;
+  }
+}
